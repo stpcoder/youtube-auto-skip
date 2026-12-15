@@ -28,6 +28,7 @@ A extensão ainda não está na Chrome Web Store. O controle geral não desativa
 - Tratamento de campos de anúncios em respostas conhecidas do player do YouTube, com tentativas de pulo e clique como alternativas.
 - Recuperação inicial limitada de buffer vazio e ocultação do aviso específico de interrupção em coreano.
 - Popup em português, inglês, indonésio e coreano, com diagnóstico, versão real e botão para recarregar a página.
+- Salvamento de vídeo HLS: reúne os segmentos que o player da página já pediu e grava MP4 ou TS direto no disco, sem manter arquivos grandes na memória. [Uso e limites](docs/MEDIA_DOWNLOAD.md)
 
 **Esta é uma versão de teste.** Não garante bloquear todos os anúncios nem iniciar todos os vídeos imediatamente. Não implementa o motor completo do uBlock Origin ou do AdGuard. Alterações no YouTube e regras não suportadas podem afetar o resultado.
 

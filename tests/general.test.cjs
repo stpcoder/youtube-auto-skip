@@ -86,6 +86,24 @@ test('site pause restores normal opening; foreign-source messages cannot toggle'
   h.run(`events.message({source:window,data:{type:'YAS_GENERAL_STATE',enabled:false}})`);
   assert.equal(h.run(`open('https://ads.example.org/')`),'native-window');
 });
+test('recu player sign-in timer is suppressed only while popup protection is enabled', () => {
+  const h=harness();
+  h.run(`window=globalThis;location={href:'https://recu.me/video',hostname:'recu.me'};events={};timers=[];
+    addEventListener=(n,f)=>events[n]=f;document={documentElement:{dataset:{}},addEventListener:(n,f)=>events[n]=f};
+    open=()=>null;setTimeout=(fn,delay,...args)=>{timers.push({fn,delay,args});return 42};
+    globalThis.__YAS_GENERAL_DATA_V3__={popupHosts:[]};`);
+  h.run(read('general/popup-guard.js'));
+  h.run(`events.message({source:window,data:{type:'YAS_GENERAL_STATE',enabled:true}});
+    callback=function(){window.location='/account/signin?url=abc123'};
+    result=setTimeout(callback,40000); timers[0].fn();`);
+  assert.equal(h.run('result'),42);
+  assert.equal(h.run('location.hostname'),'recu.me');
+  h.run(`setTimeout(callback,1000);other=function(){window.location='/account/profile'};setTimeout(other,1000);
+    events.message({source:window,data:{type:'YAS_GENERAL_STATE',enabled:false}});setTimeout(callback,40000)`);
+  assert.equal(h.run('timers[1].fn===callback'),false);
+  assert.equal(h.run('timers[2].fn===other'),true);
+  assert.equal(h.run('timers[3].fn===callback'),true);
+});
 test('only ad links opening a new window are intercepted', () => {
   const h=guard();
   h.run(`prevented=0; stopped=0; anchor={href:'https://ads.example.org/',target:'_blank'};
@@ -139,7 +157,7 @@ test('network-exempt compatibility domains use a high-priority frame allow rule'
   assert.equal(allow.action.type,'allowAllRequests');assert.equal(allow.priority,100000);
   assert.deepEqual(allow.condition.requestDomains,['heye.kr']);assert.ok(allow.condition.resourceTypes.includes('main_frame'));
   for(const r of rules.filter(r=>r.action.type==='block'))assert.ok(r.condition.excludedInitiatorDomains.includes('heye.kr'));
-  const site=json('general/site-rules.json')[0];assert.equal(site.networkExempt,true);assert.equal(site.cosmeticOnly,true);
+  const site=json('general/site-rules.json').find(rule=>rule.domains.includes('heye.kr'));assert.equal(site.networkExempt,true);assert.equal(site.cosmeticOnly,true);
 });
 test('each production Chrome world is a single self-contained bundle',()=>{
   const groups=json('manifest.json').content_scripts.filter(c=>c.js.some(f=>f.startsWith('general/')));
@@ -166,4 +184,76 @@ test('known campaign popups are blocked without blocking provider pages or login
   const p=harness().policy,hosts=new Set();
   for(const url of ['https://www.pandalive.co.kr/evt/heye01&5&iframe','https://pandalive.co.kr/evt/heye06&5&iframe'])assert.equal(p.adUrl(url,'https://heye.kr/',hosts),true);
   for(const url of ['https://www.pandalive.co.kr/play/pandacp','https://www.pandalive.co.kr/login','https://www.pandalive.co.kr/evt/heye01-news','https://www.pandalive.co.kr.example.org/evt/heye01&5'])assert.equal(p.adUrl(url,'https://heye.kr/',hosts),false);
+});
+function domGuard(host, enabled = true) {
+  const h = harness();
+  h.run(`window=globalThis; location={href:'https://${host}/video/1',hostname:'${host}'}; events={}; calls=[]; clicked=[];
+    addEventListener=(n,f)=>events[n]=f;
+    document={documentElement:{dataset:{}},addEventListener:(n,f)=>events[n]=f};
+    open=function(...args){calls.push(args);return 'native-window'};
+    class EventTarget { dispatchEvent(event){ clicked.push(['dispatch',this.href]); return true; } }
+    class HTMLElement extends EventTarget { click(){ clicked.push(['click',this.href]); } }
+    class HTMLAnchorElement extends HTMLElement { constructor(href,target){ super(); this.tagName='A'; this.href=href; this.target=target; } }
+    childOpenCalls=[];
+    childWindow={open(...args){childOpenCalls.push(args);return 'child-window'},HTMLElement:class{click(){}},EventTarget:class{dispatchEvent(){return true}}};
+    class HTMLIFrameElement {}
+    Object.defineProperty(HTMLIFrameElement.prototype,'contentWindow',{configurable:true,get(){return childWindow}});
+    Object.defineProperty(HTMLIFrameElement.prototype,'contentDocument',{configurable:true,get(){return {defaultView:childWindow}}});
+    globalThis.EventTarget=EventTarget; globalThis.HTMLElement=HTMLElement; globalThis.HTMLIFrameElement=HTMLIFrameElement;
+    globalThis.__YAS_GENERAL_DATA_V3__={popupHosts:['ads.example.org']};`);
+  h.run(read('general/site-rules.js'));
+  h.run(read('general/popup-guard.js'));
+  if (enabled) h.run(`events.message({source:window,data:{type:'YAS_GENERAL_STATE',enabled:true}})`);
+  return h;
+}
+test('detached popunder links activated by script are blocked; ordinary links still work', () => {
+  const h = domGuard('safe.org');
+  h.run(`new HTMLAnchorElement('https://ads.example.org/x','_blank').click();
+    new HTMLAnchorElement('https://ads.example.org/x','_blank').dispatchEvent({type:'click'});
+    new HTMLAnchorElement('https://safe.org/next','_blank').click();
+    new HTMLAnchorElement('https://ads.example.org/x','').click();`);
+  assert.deepEqual(JSON.parse(h.run('JSON.stringify(clicked)')), [['click','https://safe.org/next'],['click','https://ads.example.org/x']]);
+  assert.equal(h.run(`window[Symbol.for('yas.general.popup')].blockedLinks`), 2);
+});
+test('scripted-popup sites block unknown new-tab links and blank popunders', () => {
+  const h = domGuard('kissjav.li');
+  h.run(`new HTMLAnchorElement('https://random-rotated-domain.example/','_blank').click(); r=open(); r2=open('about:blank');`);
+  assert.deepEqual(JSON.parse(h.run('JSON.stringify(clicked)')), []);
+  assert.equal(h.run('r'), null);
+  assert.equal(h.run('r2'), null);
+  assert.equal(h.run('calls.length'), 0);
+});
+test('window.open taken from a same-origin iframe is guarded too', () => {
+  const h = domGuard('kissjav.li');
+  assert.equal(h.run(`new HTMLIFrameElement().contentWindow.open('https://random.example/')`), null);
+  assert.equal(h.run(`new HTMLIFrameElement().contentDocument.defaultView.open('https://random.example/')`), null);
+  assert.equal(h.run('childOpenCalls.length'), 0);
+  h.run(`events.message({source:window,data:{type:'YAS_GENERAL_STATE',enabled:false}})`);
+  assert.equal(h.run(`new HTMLIFrameElement().contentWindow.open('https://random.example/')`), 'child-window');
+});
+test('KVS player ad settings are removed from flashvars and kt_player calls only', () => {
+  const h = domGuard('tube.example', false);
+  h.run(`flashvars = { video_id: '1', license_code: '$1', video_url: 'https://tube.example/v.mp4', adv_pre_vast: 'https://ads.example.org/vast', adv_post_vast: 'x', skin: 'a' };
+    other = { adv_pre_vast: 'kept', title: 'not a KVS config' }; flashvars2 = other;
+    received = null; kt_player = function(id, swf, w, h, vars){ received = vars; return 'player'; };
+    result = kt_player('kt_player', 'x.swf', '100%', '100%', { video_id: '2', license_code: '$2', adv_pause_html: 'x', volume: '1' });`);
+  assert.deepEqual(JSON.parse(h.run('JSON.stringify(Object.keys(flashvars))')), ['video_id','license_code','video_url','skin']);
+  assert.equal(h.run('flashvars.video_url'), 'https://tube.example/v.mp4');
+  assert.equal(h.run('other.adv_pre_vast'), 'kept');
+  assert.equal(h.run('result'), 'player');
+  assert.deepEqual(JSON.parse(h.run('JSON.stringify(received)')), { video_id: '2', license_code: '$2', volume: '1' });
+});
+test('KVS ad settings stay when the site was paused before', () => {
+  const h = harness();
+  h.run(`window=globalThis; location={href:'https://tube.example/',hostname:'tube.example'}; events={};
+    addEventListener=(n,f)=>events[n]=f; document={documentElement:{dataset:{}},addEventListener:(n,f)=>events[n]=f};
+    open=()=>'w'; store={__yas_general_paused:'1'};
+    localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]};
+    globalThis.__YAS_GENERAL_DATA_V3__={popupHosts:[]};`);
+  h.run(read('general/popup-guard.js'));
+  h.run(`flashvars = { video_id: '1', license_code: '$1', adv_pre_vast: 'v' };`);
+  assert.equal(h.run('flashvars.adv_pre_vast'), 'v');
+  h.run(`events.message({source:window,data:{type:'YAS_GENERAL_STATE',enabled:true}})`);
+  assert.equal(h.run('flashvars.adv_pre_vast'), undefined);
+  assert.equal(h.run('store.__yas_general_paused'), undefined);
 });

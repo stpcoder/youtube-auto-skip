@@ -100,5 +100,152 @@
   },
   "pageReloaded": {
     "message": "Página recarregada. Abra novamente a extensão para verificar o estado dos filtros."
+  },
+  "mediaTitle": {
+    "message": "Baixar mídia"
+  },
+  "mediaSubtitle": {
+    "message": "Reúne os segmentos HLS solicitados pelo player e salva tudo em um único arquivo de vídeo local."
+  },
+  "mediaSave": {
+    "message": "Salvar vídeo"
+  },
+  "mediaOpenFailed": {
+    "message": "Não foi possível abrir a página de download."
+  },
+  "mediaNoMedia": {
+    "message": "Nenhuma mídia foi detectada ainda."
+  },
+  "mediaNoMediaHint": {
+    "message": "Inicie a reprodução primeiro e abra esta página novamente. A ação de salvar aparece quando o player solicita a playlist HLS."
+  },
+  "mediaReload": {
+    "message": "Verificar novamente"
+  },
+  "mediaDuration": {
+    "message": "Duração"
+  },
+  "mediaQuality": {
+    "message": "Qualidade"
+  },
+  "mediaFormat": {
+    "message": "Formato"
+  },
+  "mediaFormatMp4": {
+    "message": "MP4 (remux)"
+  },
+  "mediaFormatMp4Original": {
+    "message": "MP4 (original)"
+  },
+  "mediaFormatTs": {
+    "message": "MPEG-TS (original)"
+  },
+  "mediaSaveLocation": {
+    "message": "Escolher local e salvar"
+  },
+  "mediaCancel": {
+    "message": "Parar"
+  },
+  "mediaCancelConfirm": {
+    "message": "Parar e manter o arquivo parcial?"
+  },
+  "mediaPause": {
+    "message": "Pausar"
+  },
+  "mediaResume": {
+    "message": "Continuar"
+  },
+  "mediaRetry": {
+    "message": "Tentar de novo"
+  },
+  "mediaStatusPreparing": {
+    "message": "Preparando a playlist…"
+  },
+  "mediaStatusDownloading": {
+    "message": "Baixando segmentos…"
+  },
+  "mediaStatusComplete": {
+    "message": "Salvos $1 segmentos ($2)."
+  },
+  "mediaStatusPartial": {
+    "message": "Salvos $1 de $2 segmentos."
+  },
+  "mediaStatusCanceled": {
+    "message": "Parado. O arquivo parcial foi mantido."
+  },
+  "mediaSegments": {
+    "message": "Segmentos"
+  },
+  "mediaSize": {
+    "message": "Gravado"
+  },
+  "mediaSpeed": {
+    "message": "Velocidade"
+  },
+  "mediaEta": {
+    "message": "Restante"
+  },
+  "mediaReady": {
+    "message": "Pronto. Escolha um local para começar."
+  },
+  "mediaErrorExpired": {
+    "message": "O endereço assinado da mídia expirou e a página não emitiu um novo. O arquivo parcial foi mantido."
+  },
+  "mediaErrorRateLimit": {
+    "message": "O servidor continuou recusando pedidos por excesso de frequência (HTTP 429). O arquivo parcial foi mantido; tente de novo em alguns minutos para continuar."
+  },
+  "mediaThrottled": {
+    "message": "O servidor está limitando os pedidos (HTTP 429). Reduzindo o ritmo e retomando em $1 s…"
+  },
+  "mediaErrorHttp": {
+    "message": "O servidor recusou uma solicitação de segmento (HTTP $1)."
+  },
+  "mediaErrorNetwork": {
+    "message": "A solicitação do segmento falhou. Verifique a conexão e tente de novo."
+  },
+  "mediaErrorPlaylist": {
+    "message": "Não foi possível ler a playlist HLS."
+  },
+  "mediaErrorNotTs": {
+    "message": "O segmento baixado não é MPEG-TS. O arquivo pode estar danificado."
+  },
+  "mediaErrorRemux": {
+    "message": "Não foi possível remuxar o fluxo TS para MP4. Use a saída TS."
+  },
+  "mediaErrorBadData": {
+    "message": "O servidor retornou algo que não é vídeo para um segmento (geralmente um endereço expirado ou bloqueado)."
+  },
+  "mediaSeparateAudio": {
+    "message": "Esta qualidade mantém o áudio em uma playlist separada, que não é mesclada: o arquivo pode ficar sem som."
+  },
+  "mediaErrorUnsupported": {
+    "message": "Este fluxo usa um método de criptografia que esta página não consegue tratar."
+  },
+  "mediaErrorPicker": {
+    "message": "Este navegador não grava diretamente em um arquivo. Use o Chrome 111+ em um computador."
+  },
+  "mediaErrorTab": {
+    "message": "A aba de origem não está mais disponível. Abra a página novamente pela aba do vídeo."
+  },
+  "mediaErrorGeneric": {
+    "message": "Falha no download: $1"
+  },
+  "mediaPartialNote": {
+    "message": "Um arquivo parcial ainda é um vídeo reproduzível. Tente de novo depois que o player renovar o endereço para continuar do próximo segmento."
+  },
+  "mediaCompleteNote": {
+    "message": "O arquivo está completo."
+  },
+  "mediaKeepOpen": {
+    "message": "Mantenha esta aba aberta até o download terminar."
+  },
+  "mediaLocalOnly": {
+    "message": "Tudo roda localmente. O arquivo escolhido é gravado diretamente; os dados de vídeo nunca são enviados."
+  },
+  "mediaPrepared": {
+    "message": "$1 segmentos · $2 · O endereço assinado pode expirar; o arquivo parcial é mantido se isso acontecer."
+  },
+  "mediaUnsupported": {
+    "message": "Indisponível"
   }
 }
