@@ -100,5 +100,152 @@
   },
   "pageReloaded": {
     "message": "Halaman dimuat ulang. Buka kembali popup ekstensi untuk memeriksa status filter."
+  },
+  "mediaTitle": {
+    "message": "Unduh media"
+  },
+  "mediaSubtitle": {
+    "message": "Kumpulkan segmen HLS yang diminta pemutar lalu simpan sebagai satu berkas video lokal."
+  },
+  "mediaSave": {
+    "message": "Simpan video"
+  },
+  "mediaOpenFailed": {
+    "message": "Tidak dapat membuka halaman unduhan."
+  },
+  "mediaNoMedia": {
+    "message": "Belum ada media yang terdeteksi."
+  },
+  "mediaNoMediaHint": {
+    "message": "Mulai pemutaran lebih dulu, lalu buka kembali halaman ini. Tombol simpan muncul setelah pemutar meminta daftar putar HLS."
+  },
+  "mediaReload": {
+    "message": "Periksa lagi"
+  },
+  "mediaDuration": {
+    "message": "Durasi"
+  },
+  "mediaQuality": {
+    "message": "Kualitas"
+  },
+  "mediaFormat": {
+    "message": "Format"
+  },
+  "mediaFormatMp4": {
+    "message": "MP4 (remux)"
+  },
+  "mediaFormatMp4Original": {
+    "message": "MP4 (asli)"
+  },
+  "mediaFormatTs": {
+    "message": "MPEG-TS (asli)"
+  },
+  "mediaSaveLocation": {
+    "message": "Pilih lokasi dan simpan"
+  },
+  "mediaCancel": {
+    "message": "Hentikan"
+  },
+  "mediaCancelConfirm": {
+    "message": "Hentikan dan pertahankan berkas sebagian?"
+  },
+  "mediaPause": {
+    "message": "Jeda"
+  },
+  "mediaResume": {
+    "message": "Lanjutkan"
+  },
+  "mediaRetry": {
+    "message": "Coba lagi"
+  },
+  "mediaStatusPreparing": {
+    "message": "Menyiapkan daftar putar…"
+  },
+  "mediaStatusDownloading": {
+    "message": "Mengunduh segmen…"
+  },
+  "mediaStatusComplete": {
+    "message": "Menyimpan $1 segmen ($2)."
+  },
+  "mediaStatusPartial": {
+    "message": "Menyimpan $1 dari $2 segmen."
+  },
+  "mediaStatusCanceled": {
+    "message": "Dihentikan. Berkas sebagian dipertahankan."
+  },
+  "mediaSegments": {
+    "message": "Segmen"
+  },
+  "mediaSize": {
+    "message": "Tertulis"
+  },
+  "mediaSpeed": {
+    "message": "Kecepatan"
+  },
+  "mediaEta": {
+    "message": "Sisa waktu"
+  },
+  "mediaReady": {
+    "message": "Siap. Pilih lokasi untuk memulai."
+  },
+  "mediaErrorExpired": {
+    "message": "Alamat media bertanda tangan kedaluwarsa dan halaman tidak menerbitkan yang baru. Berkas sebagian dipertahankan."
+  },
+  "mediaErrorRateLimit": {
+    "message": "Server terus menolak permintaan karena terlalu sering (HTTP 429). File sebagian tetap disimpan; coba lagi dalam beberapa menit untuk melanjutkan."
+  },
+  "mediaThrottled": {
+    "message": "Server membatasi permintaan (HTTP 429). Memperlambat dan melanjutkan dalam $1 dtk…"
+  },
+  "mediaErrorHttp": {
+    "message": "Server menolak permintaan segmen (HTTP $1)."
+  },
+  "mediaErrorNetwork": {
+    "message": "Permintaan segmen gagal. Periksa koneksi lalu coba lagi."
+  },
+  "mediaErrorPlaylist": {
+    "message": "Tidak dapat membaca daftar putar HLS."
+  },
+  "mediaErrorNotTs": {
+    "message": "Segmen yang diunduh bukan MPEG-TS. Berkas mungkin rusak."
+  },
+  "mediaErrorRemux": {
+    "message": "Tidak dapat me-remux aliran TS ke MP4. Gunakan keluaran TS sebagai gantinya."
+  },
+  "mediaErrorBadData": {
+    "message": "Server mengirim data selain video untuk sebuah segmen (biasanya alamat yang kedaluwarsa atau diblokir)."
+  },
+  "mediaSeparateAudio": {
+    "message": "Kualitas ini menyimpan audio di playlist terpisah yang tidak digabungkan: file mungkin tanpa suara."
+  },
+  "mediaErrorUnsupported": {
+    "message": "Aliran ini memakai metode enkripsi yang tidak dapat ditangani halaman ini."
+  },
+  "mediaErrorPicker": {
+    "message": "Browser ini tidak mendukung penulisan langsung ke berkas. Gunakan Chrome 111+ di komputer."
+  },
+  "mediaErrorTab": {
+    "message": "Tab sumber tidak lagi tersedia. Buka kembali halaman dari tab video."
+  },
+  "mediaErrorGeneric": {
+    "message": "Unduhan gagal: $1"
+  },
+  "mediaPartialNote": {
+    "message": "Berkas sebagian tetap dapat diputar. Coba lagi setelah pemutar memperbarui alamatnya untuk melanjutkan dari segmen berikutnya."
+  },
+  "mediaCompleteNote": {
+    "message": "Berkas sudah lengkap."
+  },
+  "mediaKeepOpen": {
+    "message": "Biarkan tab ini terbuka sampai unduhan selesai."
+  },
+  "mediaLocalOnly": {
+    "message": "Semua berjalan lokal. Berkas yang dipilih ditulis langsung; data video tidak pernah diunggah."
+  },
+  "mediaPrepared": {
+    "message": "$1 segmen · $2 · Alamat bertanda tangan dapat kedaluwarsa; berkas sebagian dipertahankan bila itu terjadi."
+  },
+  "mediaUnsupported": {
+    "message": "Tidak tersedia"
   }
 }

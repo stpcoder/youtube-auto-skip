@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-10-08T02:46:40.800Z",
+  "builtAt": "2026-12-10T17:36:47.695Z",
   "sources": [
     {
       "name": "YousList",
@@ -26,7 +26,7 @@
       "sha256": "96d51ef31a2d97d9383073e3558fa38b61df299ac451106e8ff4f0d6131581a9"
     }
   ],
-  "networkRules": 7203,
+  "networkRules": 7206,
   "unconditionalHosts": 46469,
   "unconditionalHostRules": 93,
   "cosmeticRules": 30266,

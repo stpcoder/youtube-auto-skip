@@ -100,5 +100,152 @@
   },
   "pageReloaded": {
     "message": "Page reloaded. Reopen the extension popup to check the filter status."
+  },
+  "mediaTitle": {
+    "message": "Media download"
+  },
+  "mediaSubtitle": {
+    "message": "Collect the HLS segments requested by the player and save them as one local video file."
+  },
+  "mediaSave": {
+    "message": "Save video"
+  },
+  "mediaOpenFailed": {
+    "message": "Could not open the download page."
+  },
+  "mediaNoMedia": {
+    "message": "No media has been detected yet."
+  },
+  "mediaNoMediaHint": {
+    "message": "Start playback first, then reopen this page. The download action appears after the player requests its HLS playlist."
+  },
+  "mediaReload": {
+    "message": "Check again"
+  },
+  "mediaDuration": {
+    "message": "Duration"
+  },
+  "mediaQuality": {
+    "message": "Quality"
+  },
+  "mediaFormat": {
+    "message": "Format"
+  },
+  "mediaFormatMp4": {
+    "message": "MP4 (remux)"
+  },
+  "mediaFormatMp4Original": {
+    "message": "MP4 (original)"
+  },
+  "mediaFormatTs": {
+    "message": "MPEG-TS (original)"
+  },
+  "mediaSaveLocation": {
+    "message": "Choose location and save"
+  },
+  "mediaCancel": {
+    "message": "Stop"
+  },
+  "mediaCancelConfirm": {
+    "message": "Stop and keep the partial file?"
+  },
+  "mediaPause": {
+    "message": "Pause"
+  },
+  "mediaResume": {
+    "message": "Resume"
+  },
+  "mediaRetry": {
+    "message": "Retry"
+  },
+  "mediaStatusPreparing": {
+    "message": "Preparing the playlist…"
+  },
+  "mediaStatusDownloading": {
+    "message": "Downloading segments…"
+  },
+  "mediaStatusComplete": {
+    "message": "Saved $1 segments ($2)."
+  },
+  "mediaStatusPartial": {
+    "message": "Saved $1 of $2 segments."
+  },
+  "mediaStatusCanceled": {
+    "message": "Stopped. The partial file was kept."
+  },
+  "mediaSegments": {
+    "message": "Segments"
+  },
+  "mediaSize": {
+    "message": "Written"
+  },
+  "mediaSpeed": {
+    "message": "Speed"
+  },
+  "mediaEta": {
+    "message": "Remaining"
+  },
+  "mediaReady": {
+    "message": "Ready. Choose a location to start."
+  },
+  "mediaErrorExpired": {
+    "message": "The signed media address expired and the page did not issue a fresh one. The partial file was kept."
+  },
+  "mediaErrorRateLimit": {
+    "message": "The server kept refusing requests as too frequent (HTTP 429). The partial file was kept; retry in a few minutes to continue."
+  },
+  "mediaThrottled": {
+    "message": "The server is limiting requests (HTTP 429). Slowing down and resuming in $1 s…"
+  },
+  "mediaErrorHttp": {
+    "message": "The server rejected a segment request (HTTP $1)."
+  },
+  "mediaErrorNetwork": {
+    "message": "The segment request failed. Check the connection and retry."
+  },
+  "mediaErrorPlaylist": {
+    "message": "Could not read the HLS playlist."
+  },
+  "mediaErrorNotTs": {
+    "message": "A downloaded segment is not MPEG-TS. The file may be damaged."
+  },
+  "mediaErrorRemux": {
+    "message": "Could not remux the TS stream to MP4. Use the TS output instead."
+  },
+  "mediaErrorBadData": {
+    "message": "The server returned something other than video data for a segment (often an expired or blocked address)."
+  },
+  "mediaSeparateAudio": {
+    "message": "This quality keeps its audio in a separate playlist, which is not merged: the file may have no sound."
+  },
+  "mediaErrorUnsupported": {
+    "message": "This stream uses an encryption method that this page cannot handle."
+  },
+  "mediaErrorPicker": {
+    "message": "This browser does not support writing directly to a file. Use Chrome 111+ on a computer."
+  },
+  "mediaErrorTab": {
+    "message": "The source tab is no longer available. Reopen the page from the video tab."
+  },
+  "mediaErrorGeneric": {
+    "message": "Download failed: $1"
+  },
+  "mediaPartialNote": {
+    "message": "A partial file is still a playable video. Retry after the player refreshes its address to continue from the next segment."
+  },
+  "mediaCompleteNote": {
+    "message": "The file is complete."
+  },
+  "mediaKeepOpen": {
+    "message": "Keep this tab open until the download finishes."
+  },
+  "mediaLocalOnly": {
+    "message": "Everything runs locally. The selected file is written directly; video data is never uploaded."
+  },
+  "mediaPrepared": {
+    "message": "$1 segments · $2 · The signed address can expire; the partial file is kept if it does."
+  },
+  "mediaUnsupported": {
+    "message": "Not available"
   }
 }

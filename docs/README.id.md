@@ -20,6 +20,7 @@ Tidak perlu memasang Node.js atau menjalankan build. Gunakan juga Code → Downl
 - Pemrosesan respons YouTube, upaya melewati iklan dan bantuan tombol lewati; berjalan terpisah dari pemblokiran umum.
 - Pemulihan buffer kosong awal yang terbatas dan penyembunyian pesan gangguan tertentu dalam bahasa Korea. Kesalahan lainnya tetap terlihat.
 - Status filter halaman dan tombol muat ulang. Pengaturan Chrome tersedia dalam bahasa Portugis, Inggris, Indonesia dan Korea.
+- Penyimpanan video HLS: mengumpulkan segmen yang sudah diminta halaman pemutar dan menulis MP4 atau TS langsung ke disk tanpa menampung berkas besar di memori. [Cara pakai dan batasan](MEDIA_DOWNLOAD.md)
 
 Memuat 29.894 aturan jaringan, 30.236 aturan visual dan 169 aturan kebijakan filter visual. Batas Chrome dan sintaks yang belum didukung mengurangi cakupan. Filter regional Indonesia/Brasil belum disertakan dan daftar tidak diperbarui otomatis. Tidak semua iklan atau waktu tunggu YouTube dapat dihilangkan.
 

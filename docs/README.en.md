@@ -20,6 +20,7 @@ No build or Node.js installation is needed. You can also use Code → Download Z
 - Supported YouTube response processing, player skip attempts and skip-button assistance, independent of general-blocking switches.
 - Bounded initial empty-buffer recovery and hiding of a specific Korean interruption notice. Other playback errors remain visible.
 - Popup page-filter diagnostics and reload button. Chrome metadata/settings support Portuguese, English, Indonesian and Korean.
+- HLS video saving: collects the segments a playing page already requested and writes MP4 or TS straight to disk, without buffering large files in memory. [Usage and limits](MEDIA_DOWNLOAD.md)
 
 Includes 29,894 network rules, 30,236 visual rules and 169 cosmetic-policy rules. Chrome limits and unsupported syntax reduce coverage. Advanced procedural filters/scriptlets and Brazilian/Indonesian regional lists are not included. Lists do not update automatically. Complete removal of every ad, changed YouTube responses, server-stitched ads or server-imposed waits is not guaranteed.
 

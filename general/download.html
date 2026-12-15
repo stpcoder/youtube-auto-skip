@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-i18n="mediaTitle">Media download</title>
+  <link rel="stylesheet" href="download.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-i18n="mediaTitle">Media download</h1>
+      <p id="subtitle" data-i18n="mediaSubtitle">Collect the HLS segments requested by the player and save them as one local video file.</p>
+    </div>
+    <span id="version"></span>
+  </header>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="media-list" aria-label="Detected media"></section>
+  <section id="job-panel" hidden>
+    <div class="job-head">
+      <div>
+        <h2 id="job-title"></h2>
+        <p id="job-host" class="card-host"></p>
+      </div>
+      <div class="job-actions">
+        <button id="pause" class="small" type="button" data-i18n="mediaPause">Pause</button>
+        <button id="resume" class="small" type="button" hidden data-i18n="mediaResume">Resume</button>
+        <button id="retry" class="small" type="button" hidden data-i18n="mediaRetry">Retry</button>
+        <button id="cancel" class="small" type="button" data-i18n="mediaCancel">Stop</button>
+      </div>
+    </div>
+    <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="progress-bar"></div>
+    </div>
+    <dl class="stats">
+      <div><dt data-i18n="mediaSegments">Segments</dt><dd id="stat-segments">0 / 0</dd></div>
+      <div><dt data-i18n="mediaSize">Written</dt><dd id="stat-size">0 B</dd></div>
+      <div><dt data-i18n="mediaSpeed">Speed</dt><dd id="stat-speed">—</dd></div>
+      <div><dt data-i18n="mediaEta">Remaining</dt><dd id="stat-eta">—</dd></div>
+    </dl>
+    <p id="job-note" class="note"></p>
+  </section>
+  <footer>
+    <span data-i18n="mediaLocalOnly">Everything runs locally. The selected file is written directly; video data is never uploaded.</span>
+    <span><a href="vendor/mux.js.LICENSE" target="_blank" rel="noopener">mux.js (Apache-2.0)</a> · <span data-i18n="mediaKeepOpen">Keep this tab open until the download finishes.</span></span>
+  </footer>
+</main>
+<script src="vendor/mux.min.js"></script>
+<script src="media-core.js"></script>
+<script src="download.js"></script>
+</body>
+</html>

@@ -2,6 +2,52 @@
 globalThis.__YAS_GENERAL_SITE_RULES_V3__ = Object.freeze([
   {
     "domains": [
+      "ripcams.com"
+    ],
+    "blockScriptedPopups": true,
+    "selectors": [
+      "div.mb-3:has(> a[rel~='sponsored'])",
+      "a[rel~='sponsored']"
+    ],
+    "blockedRequests": [
+      "benchform.org",
+      "t.ajrkmx7.com",
+      "imglnky.com",
+      "auctionr.org"
+    ]
+  },
+  {
+    "domains": [
+      "uqload.vc"
+    ],
+    "blockScriptedPopups": true,
+    "blockedRequests": [
+      "namebrain.org",
+      "rokavitynagejy.com",
+      "rodexchange.com",
+      "ventureastoned.cyou"
+    ]
+  },
+  {
+    "domains": [
+      "kissjav.li"
+    ],
+    "blockScriptedPopups": true,
+    "selectors": [
+      ".asside-link:has([id^=\"ts_ms_\"])",
+      ".box.bottom-adv"
+    ],
+    "blockedRequests": [
+      "tsyndicate.com",
+      "tybacogytygogi.com",
+      "coverdistilltile.com",
+      "alfalfaemployeeresource.com",
+      "uuidksinc.net",
+      "pxltag.com"
+    ]
+  },
+  {
+    "domains": [
       "heye.kr"
     ],
     "networkExempt": true,

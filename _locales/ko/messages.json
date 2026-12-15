@@ -100,5 +100,152 @@
   },
   "pageReloaded": {
     "message": "페이지를 새로고침했습니다. 확장 창을 다시 열어 적용 상태를 확인하세요."
+  },
+  "mediaTitle": {
+    "message": "미디어 다운로드"
+  },
+  "mediaSubtitle": {
+    "message": "재생기가 요청한 HLS 조각을 모아 하나의 동영상 파일로 저장합니다."
+  },
+  "mediaSave": {
+    "message": "영상 저장"
+  },
+  "mediaOpenFailed": {
+    "message": "다운로드 페이지를 열지 못했습니다."
+  },
+  "mediaNoMedia": {
+    "message": "아직 감지된 미디어가 없습니다."
+  },
+  "mediaNoMediaHint": {
+    "message": "먼저 재생을 시작한 뒤 이 페이지를 다시 여세요. 재생기가 HLS 재생 목록을 요청하면 저장 버튼이 나타납니다."
+  },
+  "mediaReload": {
+    "message": "다시 확인"
+  },
+  "mediaDuration": {
+    "message": "길이"
+  },
+  "mediaQuality": {
+    "message": "화질"
+  },
+  "mediaFormat": {
+    "message": "형식"
+  },
+  "mediaFormatMp4": {
+    "message": "MP4 (재먹싱)"
+  },
+  "mediaFormatMp4Original": {
+    "message": "MP4 (원본)"
+  },
+  "mediaFormatTs": {
+    "message": "MPEG-TS (원본)"
+  },
+  "mediaSaveLocation": {
+    "message": "위치를 선택하고 저장"
+  },
+  "mediaCancel": {
+    "message": "중지"
+  },
+  "mediaCancelConfirm": {
+    "message": "중지하고 부분 파일을 남길까요?"
+  },
+  "mediaPause": {
+    "message": "일시정지"
+  },
+  "mediaResume": {
+    "message": "계속"
+  },
+  "mediaRetry": {
+    "message": "다시 시도"
+  },
+  "mediaStatusPreparing": {
+    "message": "재생 목록을 준비하는 중…"
+  },
+  "mediaStatusDownloading": {
+    "message": "조각을 내려받는 중…"
+  },
+  "mediaStatusComplete": {
+    "message": "$1개 조각을 저장했습니다($2)."
+  },
+  "mediaStatusPartial": {
+    "message": "$2개 중 $1개 조각을 저장했습니다."
+  },
+  "mediaStatusCanceled": {
+    "message": "중지했습니다. 부분 파일은 남겨 두었습니다."
+  },
+  "mediaSegments": {
+    "message": "조각"
+  },
+  "mediaSize": {
+    "message": "기록됨"
+  },
+  "mediaSpeed": {
+    "message": "속도"
+  },
+  "mediaEta": {
+    "message": "남은 시간"
+  },
+  "mediaReady": {
+    "message": "준비되었습니다. 위치를 선택해 시작하세요."
+  },
+  "mediaErrorExpired": {
+    "message": "서명된 미디어 주소가 만료되었고 페이지가 새 주소를 발급하지 않았습니다. 부분 파일은 남겨 두었습니다."
+  },
+  "mediaErrorRateLimit": {
+    "message": "서버가 요청이 너무 잦다며 계속 거부했습니다(HTTP 429). 받은 부분은 저장되어 있으니 몇 분 뒤 다시 시도하면 이어서 받습니다."
+  },
+  "mediaThrottled": {
+    "message": "서버가 요청 속도를 제한하고 있습니다(HTTP 429). 속도를 줄여 $1초 뒤 다시 받습니다…"
+  },
+  "mediaErrorHttp": {
+    "message": "서버가 조각 요청을 거부했습니다(HTTP $1)."
+  },
+  "mediaErrorNetwork": {
+    "message": "조각 요청에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+  },
+  "mediaErrorPlaylist": {
+    "message": "HLS 재생 목록을 읽지 못했습니다."
+  },
+  "mediaErrorNotTs": {
+    "message": "내려받은 조각이 MPEG-TS 형식이 아닙니다. 파일이 손상되었을 수 있습니다."
+  },
+  "mediaErrorRemux": {
+    "message": "TS 스트림을 MP4로 재먹싱하지 못했습니다. TS 출력을 대신 사용하세요."
+  },
+  "mediaErrorBadData": {
+    "message": "서버가 영상 조각 대신 다른 데이터를 보냈습니다(대개 만료되었거나 차단된 주소)."
+  },
+  "mediaSeparateAudio": {
+    "message": "이 화질은 오디오가 별도 재생목록에 있어 합쳐지지 않습니다. 저장한 파일에 소리가 없을 수 있습니다."
+  },
+  "mediaErrorUnsupported": {
+    "message": "이 스트림은 이 페이지에서 처리할 수 없는 암호화 방식을 사용합니다."
+  },
+  "mediaErrorPicker": {
+    "message": "이 브라우저는 파일에 직접 쓰기를 지원하지 않습니다. 컴퓨터에서 Chrome 111 이상을 사용하세요."
+  },
+  "mediaErrorTab": {
+    "message": "원본 탭을 찾을 수 없습니다. 동영상 탭에서 페이지를 다시 여세요."
+  },
+  "mediaErrorGeneric": {
+    "message": "다운로드 실패: $1"
+  },
+  "mediaPartialNote": {
+    "message": "부분 파일도 재생할 수 있습니다. 재생기가 주소를 갱신한 뒤 다시 시도하면 다음 조각부터 이어집니다."
+  },
+  "mediaCompleteNote": {
+    "message": "파일이 완성되었습니다."
+  },
+  "mediaKeepOpen": {
+    "message": "다운로드가 끝날 때까지 이 탭을 닫지 마세요."
+  },
+  "mediaLocalOnly": {
+    "message": "모든 작업은 로컬에서 실행됩니다. 선택한 파일에 직접 기록하며 영상 데이터는 업로드하지 않습니다."
+  },
+  "mediaPrepared": {
+    "message": "$1개 조각 · $2 · 서명 주소가 만료될 수 있으며, 만료되면 부분 파일을 남깁니다."
+  },
+  "mediaUnsupported": {
+    "message": "사용할 수 없음"
   }
 }

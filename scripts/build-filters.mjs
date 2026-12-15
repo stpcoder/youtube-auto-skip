@@ -71,7 +71,8 @@ const youtube = ['youtube.com', 'youtube-nocookie.com'];
 const siteRules = JSON.parse(await readFile(new URL('general/site-rules.json', root), 'utf8'));
 const cosmeticOnlyDomains = siteRules.filter(r => r.networkExempt).flatMap(r => r.domains);
 const rules = ruleset.getDeclarativeRules().filter(r => ['block', 'allow', 'allowAllRequests'].includes(r.action.type));
-rules.push(...groupedHostRules(networkHosts, new Set([...rules.map(r => r.id), 900001, 900002])));
+const siteBlockedDomains = [...new Set(siteRules.flatMap(r => r.blockedRequests || []))];
+rules.push(...groupedHostRules(networkHosts, new Set([...rules.map(r => r.id), 900001, 900002, ...siteBlockedDomains.map((_, i) => 900003 + i)])));
 for (const r of rules) {
   // Leave YouTube requests to the existing purpose-built prevention/skip logic.
   r.condition.excludedInitiatorDomains = [...new Set([...(r.condition.excludedInitiatorDomains || []), ...youtube, ...cosmeticOnlyDomains])];
@@ -98,6 +99,21 @@ if (cosmeticOnlyDomains.length) usable.push({ id: 900002, priority: 100000,
     excludedInitiatorDomains: youtube,
   }
 });
+let siteRuleId = 900003;
+for (const site of siteRules) {
+  if (!site.blockedRequests?.length) continue;
+  usable.push({
+    id: siteRuleId++,
+    priority: 100,
+    action: { type: 'block' },
+    condition: {
+      requestDomains: site.blockedRequests,
+      initiatorDomains: site.domains,
+      excludedInitiatorDomains: [...youtube, ...cosmeticOnlyDomains],
+      excludedResourceTypes: ['main_frame'],
+    },
+  });
+}
 const data = { popupHosts: [...popupHosts].sort(), cosmetic };
 await writeFile(new URL('filters/network.json', root), JSON.stringify(usable));
 await writeFile(new URL('filters/cosmetic.json', root), JSON.stringify(cosmetic));
